@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  --background: linear-gradient(to right, #151824, #131B47);
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: linear-gradient(to right, #151824, #131B47);
+    --foreground: #ededed;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+
