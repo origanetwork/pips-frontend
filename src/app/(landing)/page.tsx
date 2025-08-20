@@ -1,12 +1,23 @@
+import About from "../_components/landing/About";
+import Contact from "../_components/landing/Contact";
+import Course from "../_components/landing/Course";
+import Hero from "../_components/landing/Hero";
+import Lession from "../_components/landing/Lession";
+import Markets from "../_components/landing/Markets";
+import Success from "../_components/landing/Success";
+import Testimonials from "../_components/landing/Testimonials";
+
 export default function Home() {
   return (
-    <main className="min-h-screen p-8">
-      <h1 className="text-4xl font-bold text-center">
-        Pips Theory - Trading Education Platform
-      </h1>
-      <p className="text-center mt-4 text-gray-600 dark:text-gray-400">
-        Master trading with our comprehensive courses and mentorship programs
-      </p>
-    </main>
+    <>
+      <Hero />
+      <Markets />
+      <About />
+      <Success />
+      <Course />
+      <Lession />
+      <Testimonials />
+      <Contact />
+    </>
   );
 }

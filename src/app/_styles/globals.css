@@ -15,11 +15,25 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --font-inter: var(--font-inter);
+  --font-montserrat: var(--font-montserrat);
+  --font-manrope: var(--font-manrope);
+  --font-poppins: var(--font-poppins);
+  --font-instrument-sans: var(--font-instrument-sans);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+.text-stroke-white {
+  color: transparent;
+  -webkit-text-stroke: 2px white;
+
+}
+.text-stroke-white:hover {
+  color: white;
 }
 
 

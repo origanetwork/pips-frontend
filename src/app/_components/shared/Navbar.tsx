@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import Button from '../ui/Button';
 
-export default function Navbar() {
+export default function  Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -41,7 +41,7 @@ export default function Navbar() {
             </div>
 
             {/* Mobile: Logo and Hamburger Menu */}
-            <div className="md:hidden flex items-center justify-between w-full bg-white/20 backdrop-blur-md rounded-2xl px-2 border border-white/20">
+            <div className="md:hidden flex items-center justify-between w-full bg-white/20 backdrop-blur-md rounded-2xl px-4 border border-white/20">
               <Link href="/" aria-label="Go to homepage">
                 <Image
                   src="/images/navbar/logo-Text.png"
