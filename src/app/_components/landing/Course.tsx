@@ -1,5 +1,6 @@
 import { Users, ArrowRight, Check } from 'lucide-react';
 import Image from 'next/image';
+import Button from '../ui/cardbutton';
 
 const languagePackages = [
   {
@@ -142,11 +143,12 @@ export default function Course() {
                     </div>
 
                     {/* Get Started Button - This will stay at the bottom */}
-                    <div className="mt-auto">
-                      <button className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 flex items-center justify-center group">
-                        GET STARTED
-                        <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
-                      </button>
+                    <div className="mt-auto mx-auto">
+                     <Button className='rounded-2xl text-center sm:w-[30vw] md:w-[15vw] px-6 py-3 bg-gradient-to-r from-[#6A11CB] to-[#2575FC] 
+text-white font-medium shadow-md transition-all duration-200 ease-in-out 
+hover:from-[#7B2FFF] hover:to-[#3399FF] hover:shadow-lg hover:scale-105 
+active:from-[#4E0DAB] active:to-[#1E63D6] active:scale-95 
+focus:outline-none focus:ring-2 focus:ring-[#6A11CB]/60 focus:ring-offset-2 ' label='Get Started' />
                     </div>
                   </div>
                 </div>

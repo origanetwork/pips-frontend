@@ -167,6 +167,11 @@ export default function Testimonials() {
 
           {/* Dots Indicator and Navigation Buttons */}
           <div className="flex justify-between items-center mt-12">
+
+            <div className='w-25 h-10'>
+
+              
+            </div>
             {/* Dots Indicator - Center */}
             <div className="flex justify-center flex-1">
               <div className="flex space-x-2">
