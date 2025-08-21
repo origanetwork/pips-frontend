@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import Image from 'next/image';
+import NeonCard from '../shared/neoncard';
 
 interface Testimonial {
   id: number;
@@ -122,13 +123,13 @@ export default function Testimonials() {
                   isAnimating ? 'opacity-0 transform scale-95' : 'opacity-100 transform scale-100'
                 }`}
               >
-                {/* Card with gradient background */}
-                <div className="relative bg-gradient-to-tr from-indigo-600/90 via-purple-600/80 to-indigo-500/90 rounded-2xl p-8 h-full backdrop-blur-md border border-white/20 shadow-2xl">
+                {/* NeonCard Testimonial */}
+                <NeonCard className="relative h-full p-8 rounded-2xl" contentClassName="h-full">
                   {/* Quote Icon */}
                   <div className="absolute top-6 right-6">
                     <Quote className="h-12 w-12 text-white/30" fill="currentColor" />
                   </div>
-                  
+
                   {/* Content */}
                   <div className="relative z-10">
                     {/* Profile Section */}
@@ -157,10 +158,7 @@ export default function Testimonials() {
                       "{testimonial.content}"
                     </blockquote>
                   </div>
-
-                  {/* Gradient Overlay for depth */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-white/10 rounded-2xl pointer-events-none"></div>
-                </div>
+                </NeonCard>
               </div>
             ))}
           </div>

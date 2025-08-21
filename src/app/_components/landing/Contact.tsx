@@ -87,7 +87,7 @@ export default function Contact() {
     <section ref={sectionRef as any} className="relative py-10 sm:py-10 overflow-visible" style={{
     }}>
       {/* Left Side Chart Placeholder */}
-      <div className="absolute -left-40 top-1/4 transform -translate-y-1/2 opacity-100">
+      <div className="absolute -left-40 top-[75%] -translate-y-1/2 md:top-[65%] lg:top-[60%] opacity-100">
         <div className="relative w-full h-full">
           {/* Chart bars */}
           <div

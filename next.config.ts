@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    domains: ["picsum.photos"],
-  },
-  /* config options here */
+    compiler: { styledComponents: true },
+    images: { domains: ["picsum.photos"] },
 };
 
 export default nextConfig;

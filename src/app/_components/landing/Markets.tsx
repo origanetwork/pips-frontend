@@ -3,10 +3,10 @@ import { Bitcoin, Globe, AreaChart } from 'lucide-react';
 const Markets = () => {
   return (
     <section className="py-5 sm:py-10">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto px-6 lg:px-0">
         {/* Heading */}
         <div className="text-center mb-12">
-          <h2 className="font-montserrat font-bold uppercase text-5xl sm:text-5xl md:text-6xl lg:text-7xl tracking-widest">
+          <h2 className="font-montserrat-local font-bold uppercase text-5xl sm:text-5xl md:text-6xl lg:text-8xl tracking-widest whitespace-normal lg:whitespace-nowrap">
             <span className="text-stroke-white hover:text-white transition-colors duration-300 cursor-pointer">CRYPTO.</span>{' '}
             <span className="text-stroke-white hover:text-white transition-colors duration-300 cursor-pointer">FOREX.</span>{' '}
             <span className="text-stroke-white hover:text-white transition-colors duration-300 cursor-pointer">STOCKS.</span>
@@ -14,7 +14,7 @@ const Markets = () => {
         </div>
 
         {/* Live Trading Banners */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 max-w-7xl mx-auto gap-6 lg:gap-8">
           {/* Crypto Card */}
           <div className="bg-[#0F172A]/50 rounded-xl overflow-hidden border border-indigo-500/20">
             <div className="bg-indigo-500/10 p-4 flex items-center gap-3">
