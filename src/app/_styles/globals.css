@@ -36,4 +36,56 @@ body {
   color: white;
 }
 
+/* --- Hamburger Menu (icon only; panel now handled in React with Tailwind) --- */
+.menu-toggle-container {
+  z-index: 9999;
+}
 
+.menu-toggle {
+  display: block;
+  position: relative;
+  z-index: 1;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 33px;
+  height: 4px;
+  margin-bottom: 5px;
+  position: relative;
+  background: #e6e6e6; /* slightly brighter for visibility */
+  border-radius: 3px;
+  z-index: 1;
+  transform-origin: center;
+  transition: transform 0.5s cubic-bezier(0.77, 0.2, 0.05, 1.0),
+              background 0.5s cubic-bezier(0.77, 0.2, 0.05, 1.0),
+              opacity 0.55s ease;
+}
+
+.menu-toggle span:first-child,
+.menu-toggle span:nth-last-child(2) {
+  transform-origin: center;
+}
+
+/* "X" state (precise and centered) */
+.menu-open .menu-toggle span {
+  background: #ffffff; /* white bars on open */
+}
+.menu-open .menu-toggle span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.menu-open .menu-toggle span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.menu-open .menu-toggle span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Keep hamburger above overlay */
+.menu-toggle-container {
+  position: relative;
+  z-index: 10000;
+}

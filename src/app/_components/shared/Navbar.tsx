@@ -3,18 +3,95 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import Button from '../ui/Button';
+import { gsap, useGSAP } from '@/lib/gsap';
+import { createPortal } from 'react-dom';
+
+const navItems: { name: string; href: string }[] = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/#about' },
+  { name: 'Courses', href: '/#courses' },
+  { name: 'Contact', href: '/#contact' },
+];
 
 export default function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   // Scroll/animation state
   const [showNav, setShowNav] = useState(true);
   const [isAtTop, setIsAtTop] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const menuScope = useRef<HTMLDivElement | null>(null);
+  const [activeHref, setActiveHref] = useState<string>('/')
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
   const SCROLL_THRESHOLD = 12; // 10-15px to prevent jitter
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Track active nav (pathname/hash)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const updateActive = () => {
+      const { hash, pathname } = window.location;
+      if (hash) setActiveHref(`/${hash}`);
+      else setActiveHref(pathname || '/');
+    };
+    updateActive();
+    window.addEventListener('hashchange', updateActive);
+    window.addEventListener('popstate', updateActive);
+    return () => {
+      window.removeEventListener('hashchange', updateActive);
+      window.removeEventListener('popstate', updateActive);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+    const body = document.body;
+    if (isMenuOpen) {
+      body.classList.add('menu-open');
+      body.style.overflow = 'hidden';
+    } else {
+      body.classList.remove('menu-open');
+      body.style.overflow = '';
+    }
+    return () => {
+      body.classList.remove('menu-open');
+      body.style.overflow = '';
+    };
+  }, [isMenuOpen, mounted]);
+
+  // Close on ESC
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Mobile menu items animation (slide from right)
+  useGSAP(
+    () => {
+      if (!isMenuOpen) return;
+      if (prefersReducedMotion) return;
+      // Prepare and animate items
+      gsap.set('.mobile-nav-item', { x: 48, opacity: 0 });
+      gsap.to('.mobile-nav-item', {
+        x: 0,
+        opacity: 1,
+        duration: 0.5,
+        ease: 'power3.out',
+        stagger: 0.08,
+        delay: 0.15,
+      });
+    },
+    { dependencies: [isMenuOpen, prefersReducedMotion], scope: menuScope }
+  );
 
   useEffect(() => {
     // Respect prefers-reduced-motion
@@ -104,8 +181,9 @@ export default function Navbar() {
         className={`${baseNav} ${translateClass} ${glass}`}
         aria-label="Primary Navigation"
         aria-live="polite"
+        style={{ transform: isMenuOpen ? 'none' : undefined }}
       >
-        <div className="mx-auto px-4 sm:px-6 lg:px-15 py-2">
+        <div className={`mx-auto px-4 sm:px-6 lg:px-15 ${isMenuOpen ? 'menu-open py-2' : 'py-2'} overflow-visible`}>
           <div className="flex items-center justify-between">
 
             {/* Desktop: Logo, Nav, Login */}
@@ -140,22 +218,32 @@ export default function Navbar() {
                   isAtTop
                     ? 'bg-white/20 backdrop-blur-md border border-white/20'
                     : 'bg-transparent border-transparent backdrop-blur-0'
-                }`}
+                  }`}
                 role="list"
               >
-                <NavItem href="/" active>Home</NavItem>
-                <NavItem href="/about">About us</NavItem>
-                <NavItem href="/courses">Courses</NavItem>
-                <NavItem href="/contact">Contact Us</NavItem>
+                {navItems.map((item) => (
+                  <li key={item.name}>
+                    <Link
+                      href={item.href}
+                      className="px-4 py-2 rounded-md text-base font-medium text-white transition-colors hover:bg-white/10"
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
               </ul>
-              <Button className="px-4 py-2 rounded-full border border-white/20 text-sm font-medium transition-all duration-200 bg-white/10 backdrop-blur-md text-white hover:bg-white/20">
-                Login
-              </Button>
+              <div className="flex items-center space-x-4">
+                <Link
+                  href="/login"
+                  className="px-6 py-2 rounded-md text-base font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
+                >
+                  Login
+                </Link>
+              </div>
             </div>
 
-            {/* Mobile: Logo and Hamburger Menu */}
-            <div className="md:hidden flex items-center justify-between w-full  rounded-2xl px-4 bg-white/20 backdrop-blur-md border border-white/20">
-              <Link href="/" aria-label="Go to homepage">
+            <div className="md:hidden flex items-center justify-between w-full rounded-2xl px-4 bg-white/20 backdrop-blur-md border border-white/20">
+              <Link href="/" aria-label="Go to homepage" className="z-20">
                 <Image
                   src="/images/navbar/logo-Text.png"
                   alt="Pips Theory - Trading Education Platform"
@@ -163,51 +251,71 @@ export default function Navbar() {
                   height={120}
                   priority
                 />
-              </Link>
-              <h1 className="sr-only">Pips Theory - Trading Education Platform</h1>
-              <button
-                onClick={() => setIsMenuOpen(true)}
-                className="text-white"
-                aria-label="Open menu"
-                aria-haspopup="true"
-                aria-expanded={isMenuOpen}
-                aria-controls="mobile-nav"
-              >
-                <Menu size={24} />
-              </button>
+              </Link> 
+              {/* Mobile Menu */}
+              <div className="menu-toggle-container">
+                <div onClick={toggleMenu} className="menu-toggle mt-2" role="button" aria-label="Toggle menu">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                {mounted &&
+                  createPortal(
+                    <div
+                      className={`fixed inset-0 z-40 md:hidden transition-all ${
+                        prefersReducedMotion ? '' : 'duration-500'
+                      } ${isMenuOpen ? 'opacity-100 backdrop-blur-xl' : 'opacity-0 pointer-events-none backdrop-blur-0'}`}
+                      style={{ backgroundColor: isMenuOpen ? 'rgba(37, 99, 235, 0.25)' : 'transparent' }}
+                      role="dialog"
+                      aria-modal="true"
+                      aria-label="Mobile menu"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {/* Content container to prevent closing when clicking inside */}
+                      <div
+                        ref={menuScope}
+                        className="relative h-full w-full"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <ul className="absolute left-6 right-10 top-28 flex flex-col gap-3">
+                          {navItems.map((item) => (
+                            <li key={item.name} className="mobile-nav-item">
+                              <Link
+                                href={item.href}
+                                onClick={() => { setActiveHref(item.href); setIsMenuOpen(false); }}
+                                aria-current={activeHref === item.href ? 'page' : undefined}
+                                className={`block text-white text-3xl font-extrabold tracking-wide py-2 pl-3`}
+                              >
+                                <span className="flex items-center gap-3">
+                                  <span
+                                    className={`h-7 w-[3px] rounded bg-white/95 transition-transform duration-300 ease-out origin-top ${activeHref === item.href ? 'scale-y-100' : 'scale-y-0'}`}
+                                  />
+                                  <span className="leading-none uppercase font-montserrat">{item.name}</span>
+                                </span>
+                              </Link>
+                            </li>
+                          ))}
+                          <li className="mobile-nav-item pt-2 pl-7">
+                            <Link
+                              href="/login"
+                              onClick={() => { setActiveHref('/login'); setIsMenuOpen(false); }}
+                              aria-current={activeHref === '/login' ? 'page' : undefined}
+                              className="inline-block text-white text-xl font-semibold px-5 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700"
+                            >
+                              Login
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>,
+                    document.body
+                  )}
+              </div>
             </div>
+
           </div>
         </div>
 
-        {/* Mobile Drawer Menu */}
-        {isMenuOpen && (
-          <div
-            id="mobile-nav"
-            className="fixed inset-0 z-50 bg-slate-900/80 md:hidden"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile menu"
-          >
-            <div className="flex justify-end p-4">
-              <button
-                onClick={() => setIsMenuOpen(false)}
-                className="text-white"
-                aria-label="Close menu"
-              >
-                <X size={28} />
-              </button>
-            </div>
-            <ul className="flex flex-col items-center justify-center h-full space-y-8" role="list">
-              <NavItem href="/">Home</NavItem>
-              <NavItem href="/about">About us</NavItem>
-              <NavItem href="/courses">Courses</NavItem>
-              <NavItem href="/contact">Contact Us</NavItem>
-            </ul>
-            <Button className="mt-8 px-6 py-3 rounded-full border border-white/20 text-lg font-medium bg-white/10 text-white">
-              Login
-            </Button>
-          </div>
-        )}
         {/* Screen reader announcement for nav visibility */}
         <span className="sr-only" aria-live="polite" aria-atomic="true">
           {showNav ? 'Navigation bar shown' : 'Navigation bar hidden'}
@@ -217,16 +325,4 @@ export default function Navbar() {
   );
 }
 
-function NavItem({ href, children, active = false }: { href: string; children: React.ReactNode; active?: boolean }) {
-  return (
-    <li>
-      <Link
-        href={href}
-        aria-current={active ? 'page' : undefined}
-        className={`px-5 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${active ? 'bg-white/20 text-white shadow-lg' : 'text-gray-300 hover:text-white hover:bg-white/10'}`}
-      >
-        {children}
-      </Link>
-    </li>
-  );
-}
+
