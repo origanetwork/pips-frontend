@@ -29,11 +29,11 @@ export default function Hero() {
           {/* Image placeholders positioned on top-right of LEARN */}
           <div className="-z-10 md:z-20 absolute top-0 right-0 w-[40%] h-[200px] sm:h-[250px] md:h-[300px] lg:h-[350px]">
             {/* Large bottom card */}
-            <div className="absolute top-50 left-10 w-full md:w-[85%] aspect-[16/10] rounded-xl bg-white/5 backdrop-blur-md border border-indigo-300/60 shadow-2xl shadow-indigo-900/30 ring-1 ring-indigo-500/40">
+            <div className="absolute top-30 right-10 md:top-50 md:left-10 w-[20vh] md:w-[85%] aspect-[16/10] rounded-xl bg-white/5 backdrop-blur-md border border-indigo-300/60 shadow-2xl shadow-indigo-900/30 ring-1 ring-indigo-500/40">
               <Image priority width={1000} height={600} src="/images/home/Trader.png" alt="Trader" className="flex h-full items-center justify-center rounded-xl" />
             </div>
             {/* Small top-right card */}
-            <div className="absolute top-15 -right-10 md:top-10 md:-right-30 w-full md:w-[60%] aspect-[10/8] rounded-xl bg-white/5 backdrop-blur-md border-2 border-indigo-300 shadow-xl shadow-indigo-900/30 ring-1 ring-indigo-400/40">
+            <div className="absolute top-50 -right-10 md:top-10 md:-right-30 w-full md:w-[60%] aspect-[10/8] rounded-xl bg-white/5 backdrop-blur-md border-2 border-indigo-300 shadow-xl shadow-indigo-900/30 ring-1 ring-indigo-400/40">
               <Image priority width={1000} height={600} src="/images/home/stock.jpg" alt="Trader" className="flex h-full items-center justify-center rounded-xl" />
             </div>  
           </div>

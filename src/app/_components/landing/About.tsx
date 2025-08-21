@@ -88,7 +88,7 @@ export default function About() {
           <div className="px-6 lg:px-10 lg:pl-4">
             <div className="relative isolate">
               <p className="text-lg leading-8 text-gray-300">
-              Pips Theory is a next-gen EdTech platform built for aspiring traders who want to master Crypto, Forex, and Stock markets with clarity and confidence. Whether you're just getting started or trying to make sense of charts, we’re here to simplify your trading journey.              </p>
+              Pips Theory is a next-gen EdTech platform built for aspiring traders who want to master Crypto, Forex, and Stock markets with clarity and confidence. Whether you&apos;re just getting started or trying to make sense of charts, we’re here to simplify your trading journey.              </p>
             </div>
           </div>
         </div>
@@ -97,7 +97,7 @@ export default function About() {
         <div className="mt-20">
           <div className="mx-auto max-w-6xl relative group">
             {/* Single rectangular glow background for all cards */}
-            <div className="absolute -inset-8 bg-gradient-to-r from-indigo-500/30 via-[#6F7DD1]/40 to-indigo-500/30 rounded-3xl blur-2xl opacity-60 transition-all duration-500"></div>
+            <div className="absolute -inset-8 bg-gradient-to-r from-indigo-500/30  via-[#6F7DD1]/40 to-indigo-500/30 rounded-3xl blur-2xl opacity-60 transition-all duration-500"></div>
             
             {/* Additional inner glow for more depth */}
             <div className="absolute -inset-4 bg-gradient-to-r from-indigo-400/20 via-purple-400/25 to-indigo-400/20 rounded-2xl blur-lg opacity-80 group-hover:opacity-100 transition-all duration-300"></div>

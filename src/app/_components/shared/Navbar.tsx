@@ -24,23 +24,33 @@ export default function Navbar() {
     mq.addEventListener?.('change', updatePRM);
 
     const handleScrollCompute = () => {
-      const currentY = window.scrollY || 0;
+      const currentY = Math.max(window.scrollY || 0, 0); // clamp for iOS rubber-banding
       const delta = currentY - lastScrollY.current;
       const absDelta = Math.abs(delta);
-      setIsAtTop(currentY <= 0);
-      if (absDelta < SCROLL_THRESHOLD) {
-        // Ignore tiny scrolls to avoid jitter
+      const atTop = currentY <= 0;
+
+      setIsAtTop(atTop);
+
+      // Always show navbar at the very top
+      if (atTop) {
+        setShowNav(true);
+        lastScrollY.current = 0;
         return;
       }
-      setShowNav((prev) => {
-        if (prefersReducedMotion) return true; // keep visible if reduced motion
-        if (delta > 0) {
-          // Scrolling down -> hide
-          return false;
-        }
-        // Scrolling up -> show
-        return true;
-      });
+
+      if (absDelta < SCROLL_THRESHOLD) {
+        // Avoid jitter but keep baseline up-to-date
+        lastScrollY.current = currentY;
+        return;
+      }
+
+      if (prefersReducedMotion) {
+        setShowNav(true);
+      } else {
+        // Scrolling down -> hide; up -> show
+        setShowNav(delta <= 0);
+      }
+
       lastScrollY.current = currentY;
     };
 
@@ -55,13 +65,17 @@ export default function Navbar() {
     };
 
     const onResize = () => {
-      // Re-evaluate top state on resize
-      setIsAtTop((window.scrollY || 0) <= 0);
+      const y = Math.max(window.scrollY || 0, 0);
+      const atTop = y <= 0;
+      setIsAtTop(atTop);
+      if (atTop) setShowNav(true);
     };
 
     // Initial values
-    lastScrollY.current = window.scrollY || 0;
-    setIsAtTop(lastScrollY.current <= 0);
+    lastScrollY.current = Math.max(window.scrollY || 0, 0);
+    const startAtTop = lastScrollY.current <= 0;
+    setIsAtTop(startAtTop);
+    if (startAtTop) setShowNav(true);
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
@@ -143,8 +157,7 @@ export default function Navbar() {
             <div className="md:hidden flex items-center justify-between w-full  rounded-2xl px-4 bg-white/20 backdrop-blur-md border border-white/20">
               <Link href="/" aria-label="Go to homepage">
                 <Image
-              
-             src="/images/navbar/logo-Text.png"
+                  src="/images/navbar/logo-Text.png"
                   alt="Pips Theory - Trading Education Platform"
                   width={120}
                   height={120}
