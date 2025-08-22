@@ -153,8 +153,8 @@ export default function Contact() {
 
                   {/* Mobile: Contact Form */}
                   <div className="lg:hidden">
-                    <form onSubmit={handleSubmit} className="flex-1 flex flex-col h-full">
-                      <div className="space-y-6">
+                    <form onSubmit={handleSubmit} className="flex-1 flex flex-col h-full ">
+                      <div className="space-y-6 z-100">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                           <div>
                             <label htmlFor="firstNameMobile" className="block text-sm font-medium text-white/80 mb-2">First Name</label>
@@ -191,7 +191,7 @@ export default function Contact() {
                         <label htmlFor="messageMobile" className="block text-sm font-medium text-white/80 mb-2">Message</label>
                         <textarea id="messageMobile" name="message" value={formData.message} onChange={handleInputChange} placeholder="Write your message.." className="w-full flex-1 px-0 py-3 border-0 border-b-2 border-white/30 bg-transparent focus:border-white focus:outline-none focus:ring-0 transition-colors resize-none text-white" required />
                       </div>
-                      <div className="flex justify-end pt-4 mt-auto">
+                      <div className="flex justify-end pt-4 mt-auto z-10">
                         <button type="submit" className="bg-white/90 hover:bg-white text-gray-900 px-8 py-3 rounded-full flex items-center space-x-2 transition-all duration-200 transform hover:scale-105 font-medium">
                           <span>SEND MESSAGE</span>
                           <ArrowRight className="h-4 w-4" />
@@ -201,10 +201,10 @@ export default function Contact() {
                   </div>
 
                   {/* Decorative Circles */}
-                  <div className="absolute -bottom-20 -right-20">
+                  <div className="absolute -bottom-20 -right-20 z-0">
                     <div className="relative">
-                      <div className="w-50 h-50 absolute bottom-40 right-40 bg-purple-500/20 rounded-full z-10"></div>
-                      <div className="absolute -bottom-2 -right-2 w-70 h-70 bg-purple-400/15 rounded-full"></div>
+                      <div className="w-50 h-50 absolute bottom-40 right-40 bg-purple-500/20 rounded-full z-0"></div>
+                      <div className="absolute -bottom-2 -right-2 w-70 h-70 bg-purple-400/15 rounded-full z-0"></div>
                     </div>
                   </div>
                 </div>

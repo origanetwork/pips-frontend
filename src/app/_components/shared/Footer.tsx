@@ -31,9 +31,9 @@ export default function Footer() {
   return (
     <footer className="relative bg-gradient-to-r from-[#4749B2] via-[#1F2053] to-[#1F2053]">
       <div className="mx-auto max-w-7xl px-6 py-8 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
+        <div className="grid sm:grid-cols-3 md:grid-cols-5 gap-8 lg:grid-cols-5">
           {/* Company Info */}
-          <div className="lg:col-span-2">
+          <div className="col-span-3 sm:col-span-3 md:col-span-2 lg:col-span-2">
             <div className="flex items-center mb-6">
               <div className="flex items-center">
                 <div className="w-12 h-10 flex items-center justify-center">

@@ -6,7 +6,7 @@ const Markets = () => {
       <div className="mx-auto px-6 lg:px-0">
         {/* Heading */}
         <div className="text-center mb-12">
-          <h2 className="font-montserrat-local font-bold uppercase text-5xl sm:text-5xl md:text-6xl lg:text-8xl tracking-widest whitespace-normal lg:whitespace-nowrap">
+          <h2 className="font-montserrat-local font-extrabold uppercase text-5xl sm:text-5xl md:text-6xl lg:text-8xl tracking-widest whitespace-normal lg:whitespace-nowrap">
             <span className="text-stroke-white hover:text-white transition-colors duration-300 cursor-pointer">CRYPTO.</span>{' '}
             <span className="text-stroke-white hover:text-white transition-colors duration-300 cursor-pointer">FOREX.</span>{' '}
             <span className="text-stroke-white hover:text-white transition-colors duration-300 cursor-pointer">STOCKS.</span>

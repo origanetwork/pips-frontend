@@ -13,7 +13,7 @@ const instrumentSans = Instrument_Sans({ subsets: ["latin"] , weight: ["400", "5
 const montserratLocal = localFont({
   src: [
     {
-      path: '../../public/fonts/Montserrat-ExtraBold.otf',
+      path: '../../public/fonts/Montserrat-Black.otf',
       weight: '900',
       style: 'normal',
     }
