@@ -18,6 +18,7 @@ import { useGSAP as useGSAPHook } from "@gsap/react";
 // to avoid React version discrepancies.
 let hookRegistered = false;
 if (!hookRegistered) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   gsapCore.registerPlugin(useGSAPHook as unknown as any);
   hookRegistered = true;
 }
@@ -33,6 +34,7 @@ export async function registerScrollTrigger() {
   // Only attempt on the client
   if (typeof window === "undefined") return;
   const mod = await import("gsap/ScrollTrigger");
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const ScrollTrigger = (mod as any).ScrollTrigger ?? (mod as any).default;
   if (ScrollTrigger) {
     gsapCore.registerPlugin(ScrollTrigger);

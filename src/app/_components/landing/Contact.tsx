@@ -49,8 +49,8 @@ export default function Contact() {
       // Ensure responsive sizing of the inlined SVG
       svgEl.removeAttribute('width');
       svgEl.removeAttribute('height');
-      (svgEl.style as any).width = '100%';
-      (svgEl.style as any).height = 'auto';
+      (svgEl.style as CSSStyleDeclaration).width = '100%';
+      (svgEl.style as CSSStyleDeclaration).height = 'auto';
 
       // Reveal the SVG from left to right on scroll using a clip-path
       gsap.set(svgWrapRef.current, { clipPath: 'inset(0 100% 0 0)' });
@@ -84,6 +84,7 @@ export default function Contact() {
   };
 
   return (
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     <section ref={sectionRef as any} className="relative py-10 sm:py-10 overflow-visible" style={{
     }}>
       {/* Left Side Chart Placeholder */}
@@ -94,7 +95,6 @@ export default function Contact() {
             ref={svgWrapRef}
             className="w-[600px] max-w-full"
             aria-hidden="true"
-            // eslint-disable-next-line react/no-danger
             dangerouslySetInnerHTML={{ __html: svgMarkup ?? '' }}
           />
          </div>

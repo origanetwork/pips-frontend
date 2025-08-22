@@ -1,5 +1,6 @@
 "use client";
 
+import Image from 'next/image';
 import React, { useState, useEffect, useRef, ReactNode } from 'react';
 import styled, { keyframes } from 'styled-components';
 
@@ -209,7 +210,7 @@ const NeonCard: React.FC<NeonCardProps> = ({ children, header, image, variant = 
             if (cardRef.current) {
                 const menuBox = cardRef.current.getBoundingClientRect();
                 const bodyBox = { width: window.innerWidth, height: window.innerHeight };
-                let target = { x: event.clientX, y: event.clientY };
+                const target = { x: event.clientX, y: event.clientY };
                 const padding = { x: 30, y: 20 };
 
                 if (target.x + menuBox.width >= bodyBox.width - padding.x) {
@@ -241,7 +242,9 @@ const NeonCard: React.FC<NeonCardProps> = ({ children, header, image, variant = 
 
     const computedOpen = variant === 'menu' ? isOpen : true;
     const cssVars: React.CSSProperties = {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         ...(hue1 != null ? ({ ['--hue1' as any]: hue1 } as React.CSSProperties) : {}),
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         ...(hue2 != null ? ({ ['--hue2' as any]: hue2 } as React.CSSProperties) : {}),
     };
 
@@ -263,7 +266,7 @@ const NeonCard: React.FC<NeonCardProps> = ({ children, header, image, variant = 
             
             <InnerContainer className={contentClassName}>
                 {header && <header>{header}</header>}
-                {image && <img src={image} alt="Card visual" style={{ maxWidth: '100%', borderRadius: '8px' }} />}
+                {image && <Image src={image} alt="Card visual" style={{ maxWidth: '100%', borderRadius: '8px' }} />}
                 {children}
             </InnerContainer>
         </CardContainer>

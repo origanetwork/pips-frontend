@@ -96,7 +96,7 @@ export default function Testimonials() {
           className="object-cover opacity-5"
           priority={false}
         />
-        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-gray-900 to-transparent"></div>
+        <div className="hidden lg:block absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-gray-900 to-transparent"></div>
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-gray-900 to-transparent"></div>
       </div>
 
@@ -116,7 +116,7 @@ export default function Testimonials() {
 
           {/* Testimonials Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {getVisibleTestimonials().map((testimonial, index) => (
+            {getVisibleTestimonials().map((testimonial) => (
               <div
                 key={`${testimonial.id}-${currentIndex}`}
                 className={`relative group transition-all duration-300 ${
@@ -155,7 +155,7 @@ export default function Testimonials() {
 
                     {/* Testimonial Content */}
                     <blockquote className="text-white/95 leading-relaxed text-base">
-                      "{testimonial.content}"
+                      &quot;{testimonial.content}&quot;
                     </blockquote>
                   </div>
                 </NeonCard>

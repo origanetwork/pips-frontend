@@ -45,7 +45,7 @@ const courses = [
 
 export default function Success() {
   return (
-    <section className="relative bg-gray-900 py-24 sm:py-32">
+    <section className="relative bg-gray-900 py-10 sm:py-32">
       {/* Background image with fade effects */}
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
         <Image
@@ -56,7 +56,7 @@ export default function Success() {
           priority={false}
         />
         {/* Top fade */}
-        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-gray-900 to-transparent"></div>
+        <div className="hidden lg:block absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-gray-900 to-transparent"></div>
         {/* Bottom fade */}
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-gray-900 to-transparent"></div>
       </div>
@@ -82,7 +82,7 @@ export default function Success() {
             <div className="absolute -inset-4 bg-gradient-to-r from-indigo-400/20 via-purple-400/25 to-indigo-400/20 rounded-2xl blur-lg opacity-80 group-hover:opacity-100 transition-all duration-300"></div>
             
             <div className="relative grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {courses.map((course, index) => (
+              {courses.map((course) => (
                 <div key={course.title} className="relative group">
                   <div className="relative bg-slate-800/80 border border-indigo-500/40 rounded-xl p-6 h-full backdrop-blur-md hover:border-indigo-400/60 hover:bg-slate-800/90 transition-all duration-300 shadow-2xl">
                     {/* Icon */}
@@ -114,7 +114,7 @@ export default function Success() {
 
                     {/* Features */}
                     <div className="mb-6">
-                      <p className="text-white font-medium mb-3">What You'll Learn:</p>
+                      <p className="text-white font-medium mb-3">What You&epos;ll Learn:</p>
                       <ul className="space-y-2">
                         {course.features.map((feature, idx) => (
                           <li key={idx} className="text-gray-300 text-sm flex items-start">

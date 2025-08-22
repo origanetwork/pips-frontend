@@ -26,7 +26,7 @@ const sampleLessons = [
 
 export default function Lession() {
   return (
-    <section className="relative py-16 sm:py-24">
+    <section className="relative py-10 sm:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Header Section */}
         <div className="text-center font-montserrat mb-16">
@@ -42,7 +42,7 @@ export default function Lession() {
         <div className="mt-20">
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {sampleLessons.map((lesson, index) => (
+              {sampleLessons.map((lesson) => (
                 <div key={lesson.title} className="relative group">
                   <div className="relative bg-slate-800/80 border border-indigo-500/40 rounded-xl overflow-hidden backdrop-blur-md hover:border-indigo-400/60 hover:bg-slate-800/90 transition-all duration-300 shadow-2xl">
                     

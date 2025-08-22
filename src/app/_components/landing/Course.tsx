@@ -120,7 +120,7 @@ export default function Course() {
                 speed={600}
                 className="!overflow-visible course-swiper"
               >
-                {languagePackages.map((pkg, index) => (
+                {languagePackages.map((pkg) => (
                   <SwiperSlide key={pkg.language}>
                     <div className="relative group h-full">
                       <NeonCard className="relative h-full min-h-[560px] p-6" contentClassName="h-full" header={(
@@ -173,7 +173,7 @@ focus:outline-none focus:ring-2 focus:ring-[#6A11CB]/60 focus:ring-offset-2 ' la
 
             {/* md+ screens: Grid layout */}
             <div className="relative hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6 md:auto-rows-fr">
-              {languagePackages.map((pkg, index) => (
+              {languagePackages.map((pkg) => (
                 <div key={pkg.language} className="relative group h-full">
                   <NeonCard className="relative h-full min-h-[560px] p-6" contentClassName="h-full" header={(
                     <div className="text-center mb-6">
