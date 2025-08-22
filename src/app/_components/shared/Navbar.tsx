@@ -234,7 +234,7 @@ export default function Navbar() {
               </ul>
               <div className="flex items-center space-x-4">
                 <Link
-                  href="/login"
+                  href="/auth/login"
                   className="px-6 py-2 rounded-md text-base font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
                 >
                   Login
@@ -297,9 +297,9 @@ export default function Navbar() {
                           ))}
                           <li className="mobile-nav-item pt-2 pl-7">
                             <Link
-                              href="/login"
-                              onClick={() => { setActiveHref('/login'); setIsMenuOpen(false); }}
-                              aria-current={activeHref === '/login' ? 'page' : undefined}
+                              href="/auth/login"
+                              onClick={() => { setActiveHref('/auth/login'); setIsMenuOpen(false); }}
+                              aria-current={activeHref === '/auth/login' ? 'page' : undefined}
                               className="inline-block text-white text-xl font-semibold px-5 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700"
                             >
                               Login

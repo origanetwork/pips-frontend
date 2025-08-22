@@ -84,6 +84,22 @@ body {
   transform: translateY(-9px) rotate(-45deg);
 }
 
+/* Swiper Customization */
+.course-swiper .swiper-pagination {
+  position: relative !important;
+  bottom: -0.5rem !important; /* Adjust this value to move down */
+}
+
+.course-swiper .swiper-pagination-bullet {
+  background-color: #fff !important;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.course-swiper .swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
 /* Keep hamburger above overlay */
 .menu-toggle-container {
   position: relative;
