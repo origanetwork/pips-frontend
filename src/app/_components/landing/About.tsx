@@ -59,7 +59,6 @@ export default function About() {
           alt=""
           fill
           className="object-cover opacity-5"
-          priority={false}
         />
         {/* Top fade */}
         <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-gray-900 to-transparent"></div>

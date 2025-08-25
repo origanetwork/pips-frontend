@@ -4,6 +4,10 @@ import Button from '../ui/cardbutton';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay } from 'swiper/modules';
 
+// Import Swiper styles directly in the component that uses them.
+import 'swiper/css';
+import 'swiper/css/pagination';
+
 import NeonCard from '../shared/neoncard';
 
 const languagePackages = [

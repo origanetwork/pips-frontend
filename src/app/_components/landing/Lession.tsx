@@ -1,3 +1,5 @@
+"use client";
+
 import { Play, ArrowRight } from 'lucide-react';
 
 const sampleLessons = [
