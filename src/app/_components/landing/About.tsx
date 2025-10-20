@@ -51,7 +51,7 @@ function FeatureCard({ feature }: FeatureCardProps) {
 
 export default function About() {
   return (
-    <section className="relative bg-gray-900 py-16 sm:py-15">
+    <section id="about" className="relative bg-gray-900 py-16 sm:py-15">
       {/* Background image with fade effects */}
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
         <Image

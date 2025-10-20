@@ -91,7 +91,7 @@ const languagePackages = [
 
 export default function Course() {
   return (
-    <section className="relative py-16 sm:py-15">
+    <section id='courses' className="relative py-16 sm:py-15">
       <div className="mx-auto max-w-8xl px-6 lg:px-8">
         {/* Header Section */}
         <div className="text-center font-montserrat mb-16">

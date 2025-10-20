@@ -235,7 +235,7 @@ export default function Navbar() {
               <div className="flex items-center space-x-4">
                 <Link
                   href="/auth/login"
-                  className="px-6 py-2 rounded-md text-base font-bold text-white bg-[#2B3990] hover:bg-[#2f3fa6] transition-colors"
+                  className="px-6 py-2 rounded-md text-base font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 transition-colors"
                 >
                   Login
                 </Link>
@@ -300,7 +300,7 @@ export default function Navbar() {
                               href="/auth/login"
                               onClick={() => { setActiveHref('/auth/login'); setIsMenuOpen(false); }}
                               aria-current={activeHref === '/auth/login' ? 'page' : undefined}
-                              className="inline-block text-white text-xl font-semibold px-5 py-2 rounded-md bg-[#2B3990] hover:bg-[#2f3fa6]"
+                              className="inline-block text-white text-xl font-semibold px-8 py-2 rounded-md bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 "
                             >
                               Login
                             </Link>

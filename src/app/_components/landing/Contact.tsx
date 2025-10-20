@@ -85,7 +85,7 @@ export default function Contact() {
 
   return (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <section ref={sectionRef as any} className="relative py-10 sm:py-10 overflow-visible" style={{
+    <section id='contact' ref={sectionRef as any} className="relative py-10 sm:py-10 overflow-visible" style={{
     }}>
       {/* Left Side Chart Placeholder */}
       <div className="absolute -left-40 top-[75%] -translate-y-1/2 md:top-[65%] lg:top-[60%] opacity-100">
@@ -97,20 +97,20 @@ export default function Contact() {
             aria-hidden="true"
             dangerouslySetInnerHTML={{ __html: svgMarkup ?? '' }}
           />
-         </div>
+        </div>
       </div>
 
       <div className="mx-auto max-w-8xl px-2 lg:px-6">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl mb-6">
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-6xl mb-6">
             Contact us
           </h2>
         </div>
 
         {/* Contact Card */}
         <div className="relative max-w-7xl mx-auto">
-          <div className="bg-[#DCE1FF] rounded-3xl p-[2px] backdrop-blur-md border border-purple-400/30 shadow-2xl min-h-[800px] overflow-hidden">
+          <div className="bg-[#DCE1FF] rounded-3xl p-[2px] backdrop-blur-md border border-purple-400/30 shadow-2xl min-h-[600px] overflow-hidden">
             <div className="bg-[#DCE1FF] rounded-3xl backdrop-blur-md min-h-[inherit]">
               <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[inherit] p-2">
                 {/* Left Column - Combined for mobile, Info for desktop */}
@@ -215,39 +215,65 @@ export default function Contact() {
                     <div className="space-y-6">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                          <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-2">First Name</label>
-                          <input type="text" id="firstName" name="firstName" value={formData.firstName} onChange={handleInputChange} className="w-full px-0 py-3 border-0 border-b-2 border-gray-200 bg-transparent focus:border-indigo-500 focus:outline-none focus:ring-0 transition-colors text-gray-900" required />
+                          <label htmlFor="firstName" className="block text-sm font-medium text-gray-700">First Name</label>
+                          <input type="text" id="firstName" name="firstName" value={formData.firstName} onChange={handleInputChange} className="w-full px-0 py-3 border-0 border-b-2 border-gray-400 bg-transparent focus:border-indigo-500 focus:outline-none focus:ring-0 transition-colors text-gray-900" required />
                         </div>
                         <div>
-                          <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
-                          <input type="text" id="lastName" name="lastName" value={formData.lastName} onChange={handleInputChange} placeholder="Doe" className="w-full px-0 py-3 border-0 border-b-2 border-gray-200 bg-transparent focus:border-indigo-500 focus:outline-none focus:ring-0 transition-colors text-gray-900" required />
+                          <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 ">Last Name</label>
+                          <input type="text" id="lastName" name="lastName" value={formData.lastName} onChange={handleInputChange} placeholder="Doe" className="w-full px-0 py-3 border-0 border-b-2 border-gray-400 bg-transparent focus:border-indigo-500 focus:outline-none focus:ring-0 transition-colors text-gray-900" required />
                         </div>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">Email</label>
-                          <input type="email" id="email" name="email" value={formData.email} onChange={handleInputChange} className="w-full px-0 py-3 border-0 border-b-2 border-gray-200 bg-transparent focus:border-indigo-500 focus:outline-none focus:ring-0 transition-colors text-gray-900" required />
+                          <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
+                          <input type="email" id="email" name="email" value={formData.email} onChange={handleInputChange} className="w-full px-0 py-3 border-0 border-b-2 border-gray-400 bg-transparent focus:border-indigo-500 focus:outline-none focus:ring-0 transition-colors text-gray-900" required />
                         </div>
                         <div>
-                          <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-                          <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleInputChange} placeholder="+1 012 3456 789" className="w-full px-0 py-3 border-0 border-b-2 border-gray-200 bg-transparent focus:border-indigo-500 focus:outline-none focus:ring-0 transition-colors text-gray-900" />
+                          <label htmlFor="phone" className="block text-sm font-medium text-gray-700">Phone Number</label>
+                          <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleInputChange} placeholder="+1 012 3456 789" className="w-full px-0 py-3 border-0 border-b-2 border-gray-400 bg-transparent focus:border-indigo-500 focus:outline-none focus:ring-0 transition-colors text-gray-900" />
                         </div>
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-4">Select Subject?</label>
-                        <div className="grid grid-cols-2 gap-4">
-                          {['General Inquiry', 'General Inquiry', 'General Inquiry', 'General Inquiry'].map((option, index) => (
-                            <label key={index} className="flex items-center">
-                              <input type="radio" name="subject" value={option} checked={formData.subject === option && index === 0} onChange={handleInputChange} className="mr-3 text-indigo-600 focus:ring-indigo-500 w-4 h-4" />
-                              <span className="text-sm text-gray-700">{option}</span>
-                            </label>
-                          ))}
+                        <div className="flex flex-wrap gap-8">
+                          {['General Inquiry', 'Technical Support', 'Billing', 'Partnership'].map((option, index) => {
+                            const id = option.toLowerCase().replace(/\s+/g, '-');
+                            return (
+                              <div key={index} className="inline-flex items-center">
+                                {/* Radio circle */}
+                                <label
+                                  htmlFor={id}
+                                  className="relative flex cursor-pointer items-center rounded-full p-3"
+                                >
+                                  <input
+                                    id={id}
+                                    name="subject"
+                                    type="radio"
+                                    value={option}
+                                    checked={formData.subject === option}
+                                    onChange={handleInputChange}
+                                    className="before:content-[''] peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-indigo-400 checked:border-indigo-500 transition-all before:absolute before:top-2/4 before:left-2/4 before:block before:h-12 before:w-12 before:-translate-y-2/4 before:-translate-x-2/4 before:rounded-full before:bg-indigo-500 before:opacity-0 before:transition-opacity hover:before:opacity-10"
+                                  />
+                                  <span className="absolute bg-indigo-600 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></span>
+                                </label>
+
+                                {/* Label text */}
+                                <label
+                                  htmlFor={id}
+                                  className="text-gray-600 cursor-pointer text-sm sm:text-base"
+                                >
+                                  {option}
+                                </label>
+                              </div>
+                            );
+                          })}
                         </div>
+
                       </div>
                     </div>
                     <div className="flex-1 flex flex-col mt-6">
-                      <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">Message</label>
-                      <textarea id="message" name="message" value={formData.message} onChange={handleInputChange} placeholder="Write your message.." className="w-full flex-1 px-0 py-3 border-0 border-b-2 border-gray-200 bg-transparent focus:border-indigo-500 focus:outline-none focus:ring-0 transition-colors resize-none text-gray-900" required />
+                      <label htmlFor="message" className="block text-sm font-medium text-gray-700">Message</label>
+                      <textarea id="message" name="message" value={formData.message} onChange={handleInputChange} placeholder="Write your message.." className="w-full flex-1 px-0 py-3 border-0 border-b-2 border-gray-400 bg-transparent focus:border-indigo-500 focus:outline-none focus:ring-0 transition-colors resize-none text-gray-900" required />
                     </div>
                     <div className="flex justify-end pt-4 mt-auto">
                       <button type="submit" className="bg-gray-900 hover:bg-black text-white px-8 py-3 rounded-full flex items-center space-x-2 transition-all duration-200 transform hover:scale-105 font-medium">
