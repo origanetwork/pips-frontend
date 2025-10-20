@@ -8,21 +8,24 @@ const sampleLessons = [
     subtitle: 'From Indian Market Mastery',
     category: 'Demo Class',
     videoPlaceholder: 'indian stock market',
-    lectureNumber: 'Lecture 1'
+    lectureNumber: 'Lecture 1',
+    buttonText: 'Coming Soon'
   },
   {
     title: 'Introduction to Forex trading',
     subtitle: 'From Forex Trading Mastery',
     category: 'Demo Class',
     videoPlaceholder: 'forex trading',
-    lectureNumber: 'Lecture 1'
+    lectureNumber: 'Lecture 1',
+    buttonText: 'View Sample Lecture'
   },
   {
     title: 'Introduction to Crypto Currency',
     subtitle: 'From Crypto Currency Mastery',
     category: 'Demo Class',
     videoPlaceholder: 'crypto currency',
-    lectureNumber: 'Lecture 1'
+    lectureNumber: 'Lecture 1',
+    buttonText: 'Coming Soon'
   }
 ];
 
@@ -92,7 +95,7 @@ export default function Lession() {
 
                       {/* View Sample Lecture Button */}
                       <button className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 flex items-center justify-center group">
-                        View Sample Lecture
+                        {lesson.buttonText}
                         <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
                       </button>
                     </div>
